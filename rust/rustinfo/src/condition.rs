@@ -8,5 +8,13 @@ pub fn controlFlow() {
         println!("해당 조건에 만족하였습니다.")
     }
 
-    
+    let mut counter = 0;
+
+    let tentour = loop {
+        counter += 1;
+
+        if counter == 10 {
+            break counter * 2;
+        }
+    };
 }
