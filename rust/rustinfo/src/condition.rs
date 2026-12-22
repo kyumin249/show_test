@@ -13,8 +13,8 @@ pub fn controlFlow() {
     let tentour = loop {
         counter += 1;
 
-        if counter == 10 {
-            break counter * 2;
+        if counter == 25 {
+            break counter * 3;
         }
     };
 
