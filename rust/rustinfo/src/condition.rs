@@ -7,7 +7,7 @@ pub fn controlFlow() {
     } else {
         println!("해당 조건에 만족하였습니다.")
     }
-
+    // loop: 해당 조건이 만족할 때까지 멈추지 않는 것 
     let mut counter = 0;
 
     let tentour = loop {
