@@ -6,13 +6,6 @@ pub struct Tourist {
 }
 
 impl Tourist {
-    pub fn update_subway(&mut self, gi: u32) -> (bool, u32) {
-        if self.subway_tourist != gi {
-            self.is_ride_subway = true;
-            self.subway_tourist = gi;
-        }
-        (self.is_ride_subway, self.subway_tourist)
-    }
 
     pub fn counterrider(&self, counter: i32) -> u32 {
         let mut riders = 0u32;
