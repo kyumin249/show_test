@@ -17,4 +17,6 @@ pub fn controlFlow() {
             break counter * 2;
         }
     };
+
+    println!("10일동안 여행객은 {tentour}명이 갔다왔습니다.");
 }
