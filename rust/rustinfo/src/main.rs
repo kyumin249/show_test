@@ -1,7 +1,6 @@
-mod variable;
-
+// mod variable;
+mod condition;
 fn main() {
-    println!("Hello, world!");
-
-    variable::variable();
+    condition::controlFlow();
+    // variable::variable();
 }
