@@ -6,151 +6,143 @@
 {
   "lsp": {
     "gopls": {
-        "initialization_options": {
-          "initialization_options": {
-            "codelenses": {
-              "test": true,
-              "generate": true,
-              "regenerate_cgo": true,
-              "tidy": true,
-              "upgrade_dependency": true,
-              "vendor": true
-            }
-          },
-            "hints": {
-                // ....
-                "assignVariableTypes": true,
-                "compositeLiteralFields": true,
-                "compositeLiteralTypes": true,
-                "constantValues": true,
-                "functionTypeParameters": true,
-                "parameterNames": true,
-                "rangeVariableTypes": true
-            }
+      "initialization_options": {
+        "codelenses": {
+          "test": true,
+          "generate": true,
+          "regenerate_cgo": true,
+          "tidy": true,
+          "upgrade_dependency": true,
+          "vendor": true
         },
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
+      }
+    },
     "clangd": {
       "binary": {
-        "path": "/mingw64/bin/g++.exe",
-        "arguments": ["--function-arg-placeholders=0"]
+        "path": "clangd",
+        "arguments": [
+          "--function-arg-placeholders=0",
+          "--query-driver=**/g++.exe,**/clang++.exe"
+        ]
       }
     },
     "rust-analyzer": {
       "enable_lsp_tasks": true,
-          "initialization_options": {
-            "cargo": {
-              "target": "x86_64-ucrt-posix-seh"
-            },
-            "fetch": {
-              "pre_release": true
-            },
-            "binary": {
-              "ignore_system_version": true,
-              "path": "C:\\Users\\SAMSUNG\\.cargo\\bin\\rust-analyzer.exe",
-              "arguments": []
-            },
-
-            "rust": {
-              "analyzerTargetDir": true
-            },
-            "inlayHints": {
-              "maxLength": null,
-              "lifetimeElisionHints": {
-                "enable": "skip_trivial",
-                "useParameterNames": true
-              },
-              "closureReturnTypeHints": {
-                "enable": "always"
-              }
-            },
-            "diagnostics": {
-              "experimental": {
-                "enable": true
-              }
-            },
-            // To disable the checking entirely
-            // (ignores all cargo and check settings below)
-            "checkOnSave": false,
-            // To check the `lib` target only.
-            "cargo": {
-              "allTargets": false
-            },
-            // Use `-p` instead of `--workspace` for cargo check
-            "check": {
-              "workspace": false
-            }
+      "initialization_options": {
+        "cargo": {
+          "target": "x86_64-pc-windows-gnu",
+          "allTargets": false
+        },
+        "fetch": {
+          "pre_release": true
+        },
+        "binary": {
+          "ignore_system_version": true,
+          "path": "C:\\Users\\SAMSUNG\\.cargo\\bin\\rust-analyzer.exe",
+          "arguments": []
+        },
+        "rust": {
+          "analyzerTargetDir": true
+        },
+        "inlayHints": {
+          "maxLength": null,
+          "lifetimeElisionHints": {
+            "enable": "skip_trivial",
+            "useParameterNames": true
+          },
+          "closureReturnTypeHints": {
+            "enable": "always"
           }
         },
-    "jdtls": {
-          "settings": {
-            // this will be sent to JDTLS as initializationOptions:
-            "initialization_options": {
-              "bundles": [],
-              // use this if your zed project root folder is not the same as the java project root:
-              "workspaceFolders": ["file:///home/snjeza/Project"],
-              "settings": {
-                "java": {
-                  "home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot",
-                  "errors": {
-                    "incompleteClasspath": {
-                      "severity": "warning",
-                    },
-                  },
-                  "configuration": {
-                    "updateBuildConfiguration": "interactive",
-                    "maven": {
-                      "userSettings": null,
-                    },
-                  },
-                  "import": {
-                    "gradle": {
-                      "enabled": true,
-                    },
-                    "maven": {
-                      "enabled": true,
-                    },
-                    "exclusions": [
-                      "**/node_modules/**",
-                      "**/.metadata/**",
-                      "**/archetype-resources/**",
-                      "**/META-INF/maven/**",
-                      "/**/test/**",
-                    ],
-                  },
-                  "referencesCodeLens": {
-                    "enabled": false,
-                  },
-                  "signatureHelp": {
-                    "enabled": false,
-                  },
-                  "implementationCodeLens": "all",
-                  "format": {
-                    "enabled": true,
-                  },
-                  "saveActions": {
-                    "organizeImports": false,
-                  },
-                  "contentProvider": {
-                    "preferred": null,
-                  },
-                  "autobuild": {
-                    "enabled": false,
-                  },
-                  "completion": {
-                    "favoriteStaticMembers": [
-                      "org.junit.Assert.*",
-                      "org.junit.Assume.*",
-                      "org.junit.jupiter.api.Assertions.*",
-                      "org.junit.jupiter.api.Assumptions.*",
-                      "org.junit.jupiter.api.DynamicContainer.*",
-                      "org.junit.jupiter.api.DynamicTest.*",
-                    ],
-                    "importOrder": ["java", "javax", "com", "org"],
-                  },
-                },
-              },
-            },
-          },
+        "diagnostics": {
+          "experimental": {
+            "enable": true
+          }
         },
+        "checkOnSave": false,
+        "check": {
+          "workspace": false
+        }
+      }
+    },
+    "jdtls": {
+      "settings": {
+        "initialization_options": {
+          "bundles": [],
+          "workspaceFolders": ["file:///home/snjeza/Project"],
+          "settings": {
+            "java": {
+              "home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot",
+              "errors": {
+                "incompleteClasspath": {
+                  "severity": "warning"
+                }
+              },
+              "configuration": {
+                "updateBuildConfiguration": "interactive",
+                "maven": {
+                  "userSettings": null
+                }
+              },
+              "import": {
+                "gradle": {
+                  "enabled": true
+                },
+                "maven": {
+                  "enabled": true
+                },
+                "exclusions": [
+                  "**/node_modules/**",
+                  "**/.metadata/**",
+                  "**/archetype-resources/**",
+                  "**/META-INF/maven/**",
+                  "/**/test/**"
+                ]
+              },
+              "referencesCodeLens": {
+                "enabled": false
+              },
+              "signatureHelp": {
+                "enabled": false
+              },
+              "implementationCodeLens": "all",
+              "format": {
+                "enabled": true
+              },
+              "saveActions": {
+                "organizeImports": false
+              },
+              "contentProvider": {
+                "preferred": null
+              },
+              "autobuild": {
+                "enabled": false
+              },
+              "completion": {
+                "favoriteStaticMembers": [
+                  "org.junit.Assert.*",
+                  "org.junit.Assume.*",
+                  "org.junit.jupiter.api.Assertions.*",
+                  "org.junit.jupiter.api.Assumptions.*",
+                  "org.junit.jupiter.api.DynamicContainer.*",
+                  "org.junit.jupiter.api.DynamicTest.*"
+                ],
+                "importOrder": ["java", "javax", "com", "org"]
+              }
+            }
+          }
+        }
+      }
+    },
     "eslint": {
       "settings": {
         "codeActionOnSave": {
@@ -170,5 +162,4 @@
       }
     }
   }
-}
 }
