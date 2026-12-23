@@ -38,7 +38,7 @@
       "enable_lsp_tasks": true,
           "initialization_options": {
             "cargo": {
-              "target": "x86_64-ucrt-posix-seh"
+              "target": "x86_64-pc-windows-gnu"
             },
             "fetch": {
               "pre_release": true
